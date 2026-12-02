@@ -1,0 +1,23 @@
+Cabinet-only Release Bundle 2026.12.03 on disposable Ubuntu 24.04 amd64.
+Previous stable Bundle: bundle-v2026.12.02.1.
+Installer lifecycle reuse: PASS with identical Installer, archive, protected stack and target OS.
+Installer source 30cc0f3ced7c10d223d0be2fe70c515ab9b2c691
+Upstream Bot 64beb370e6d69b23d3b651f91033f3b72e9e1f56
+Custom Cabinet source 3b19023490d544d34d519ce8d5b257434399cdb1
+Custom Cabinet tree 7efb38aca3c69c9a56e1216bd8903bc6949923d4
+Bundle identity 5587d92a1ec8d63b119d5a8918fb5f9853296f35dd955425da5f33cde1891070
+Cabinet archive SHA-256 4675fe2ff1cfac0000e05f510d0fe9f0d894d54dafad2752f1646e1ec091f107
+Manifest SHA-256 8797e47132adf4cc61e96653b77f82a47536e2100ab4bef44fd00a3a322b4263
+Cabinet exact-source CI and publication: PASS https://github.com/alexforworkgpt-source/custom-cabinet/actions/runs/46993041877 (attempt 1).
+Bundle publication and repeated archive verification: PASS https://github.com/alexforworkgpt-source/installer/actions/runs/46993753725 (attempt 1).
+Local unit suite: 1812 tests passed. Exact-tag GitHub source gates passed for Node 24 and 26.
+Uncached local and fresh Actions compilation: npm ci and Vite both executed and the archives were byte-identical.
+Compiled Chromium navigation checks: 155 passed. Capsule colors, scrolling in both themes and desktop navigation covered.
+Broader compiled run: 339 passed, 5 skipped, 1 failed. At 320 px a Profile email wraps to 40 px; the test expects at most 25 px. Independent rechecks reproduced the same result on previous stable and candidate. The Profile source is unchanged.
+Anonymous public assets: exact sets, sizes, hashes, archive safety and manifest bindings verified.
+CodeQL: 31 existing open alerts and no new alerts. Fresh npm audit detected no high or critical advisory output.
+Targeted smoke: PASS. Fresh installation from the public Bundle committed and all 312 Cabinet files matched the verified archive.
+TLS, Cabinet branding, unified health and webhook endpoint verified.
+Cleanup: PASS. Isolated project, containers, volumes, network, Caddy snippet and test webhook removed.
+Transition: NOT_REQUIRED with unchanged protected tuple.
+Previously accepted physical Telegram Mini App and external payment limitations remain open.
