@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "bundle-promotion",
+  "result": "PASS",
+  "owner_approved": true,
+  "repository": "alexforworkgpt-source/installer",
+  "bundle_tag": "bundle-v2026.12.17",
+  "release_id": 486178972,
+  "installer_tag": "installer-v2026.11.09",
+  "installer": {
+    "installer_sha": "30cc0f3ced7c10d223d0be2fe70c515ab9b2c691",
+    "installer_tree_sha": "e116fea7b64c3a5e652ae13a00b3dbf484cf4e1f",
+    "archive_sha256": "aef117aa364e62933a3e0bb926c5811c5922e1af6871bf4dc213ebd35da2cd2d"
+  },
+  "cabinet_tag": "cabinet-v2026.12.17",
+  "protected": {
+    "bot_repository": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot.git",
+    "bot_sha": "64beb370e6d69b23d3b651f91033f3b72e9e1f56",
+    "postgres_image": "postgres@sha256:d8703cd7fba306b9fec9268ecedfa8a966846c053036a60e3635791957eb2f66",
+    "redis_image": "redis@sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2",
+    "backend_contract": "1",
+    "configuration_schema": 1,
+    "manifest_schema": 2,
+    "migration_policy": "rollback-compatible",
+    "target_os": "ubuntu-24.04",
+    "target_platform": "linux/amd64",
+    "bot_backend_contract": "1",
+    "cabinet_backend_contract": "1"
+  },
+  "bundle_identity": "45180c7700124f6beaf51386c28dba0d55171fa0b2df27296d45ab8c51f5dfb3",
+  "assets": {
+    "cabinet-dist.tar.gz": "46f17b14345e819853dbe56e21327d44a5fcc594436ef066f918b4d849034ab4",
+    "cabinet-dist.tar.gz.sha256": "21d07c591d7e9a1caa82e82291ffc3826ecfc68fc844dfa2c9887b5f337bf351",
+    "installer-2026.12.17.tar.gz": "aef117aa364e62933a3e0bb926c5811c5922e1af6871bf4dc213ebd35da2cd2d",
+    "installer-2026.12.17.tar.gz.sha256": "cd7d6d3e881932e4b125cb6a163fceaa294e6d5795c9003a0e82e4b9deb93724",
+    "release-provenance.json": "0c0b6f3f7f1d94e10fa346d0b66d4feef56b962d65becc6c6512669162593b23",
+    "release.json": "15ac65569bad4c34925e087a6631b1b59763faccd5613da5d317572416151528"
+  },
+  "publication": {
+    "workflow_sha": "30cc0f3ced7c10d223d0be2fe70c515ab9b2c691",
+    "run_id": 50029528862,
+    "run_attempt": 1
+  },
+  "previous": {
+    "manifest_url": "https://github.com/alexforworkgpt-source/installer/releases/download/bundle-v2026.12.03/release.json",
+    "manifest_sha256": "8797e47132adf4cc61e96653b77f82a47536e2100ab4bef44fd00a3a322b4263",
+    "bundle_identity": "5587d92a1ec8d63b119d5a8918fb5f9853296f35dd955425da5f33cde1891070"
+  },
+  "gates": {
+    "cabinet_source": {
+      "result": "PASS",
+      "evidence_url": "https://github.com/alexforworkgpt-source/custom-cabinet/actions/runs/50028714064"
+    },
+    "compatibility": {
+      "result": "PASS",
+      "evidence_url": "https://github.com/alexforworkgpt-source/installer/blob/bf543743503083b6e583cf8e296a7f70da4b1d55/releases/evidence/bundle-2026.12.17-checks.log"
+    },
+    "smoke": {
+      "result": "PASS",
+      "evidence_url": "https://github.com/alexforworkgpt-source/installer/blob/bf543743503083b6e583cf8e296a7f70da4b1d55/releases/evidence/bundle-2026.12.17-checks.log"
+    },
+    "transition": {
+      "result": "NOT_REQUIRED",
+      "evidence_url": "https://github.com/alexforworkgpt-source/installer/blob/bf543743503083b6e583cf8e296a7f70da4b1d55/releases/evidence/bundle-2026.12.17-checks.log"
+    }
+  },
+  "limitations": [
+    {
+      "id": "classic-auto-purchase",
+      "status": "OPEN",
+      "summary": "Classic purchase still requires manual confirmation after balance top-up.",
+      "accepted": true
+    },
+    {
+      "id": "physical-telegram-device",
+      "status": "BLOCKED",
+      "summary": "Physical Telegram Mini App and native client coverage is unverified for this release.",
+      "accepted": true
+    },
+    {
+      "id": "live-provider-coverage",
+      "status": "BLOCKED",
+      "summary": "External panel app configuration and merchant sandbox checkout/recurring flows were not part of the verified browser scope.",
+      "accepted": true
+    },
+    {
+      "id": "unused-legacy-email-wrapper",
+      "status": "OPEN",
+      "summary": "The unused createEmail wrapper is unchanged; current UI uses the supported combined endpoint.",
+      "accepted": true
+    },
+    {
+      "id": "daily-tariff-list-loading",
+      "status": "OPEN",
+      "summary": "A delayed subscription list could temporarily expose a renewal action for an active daily tariff in the previous release. This limitation remains open.",
+      "accepted": true
+    }
+  ],
+  "lifecycle": {
+    "commit": "c71f467769fe4147a5747e59d5067236ff692101",
+    "path": "releases/evidence/lifecycle-bot-v530-20261121.json"
+  },
+  "make_latest": false,
+  "log_path": "releases/evidence/bundle-2026.12.17-checks.log",
+  "log_sha256": "46cb5d8d2eee7840d5a34b742718901d2d99b8cfb1af76942ef7359ec57a16f6"
+}
