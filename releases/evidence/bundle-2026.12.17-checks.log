@@ -1,0 +1,25 @@
+Release Bundle 2026.12.17 on disposable Ubuntu 24.04 amd64
+Previous stable bundle-v2026.12.03
+Installer lifecycle proof reused for matching Installer, runtime, Bot, contracts and OS.
+Installer 30cc0f3ced7c10d223d0be2fe70c515ab9b2c691
+Upstream Bot 64beb370e6d69b23d3b651f91033f3b72e9e1f56
+Custom Cabinet 0347d6b49118c886c438e3db378fc7cf6e1ef0ff
+Cabinet tree f68af4b0f1e33d15ed264a413effa1d78ca4d116
+Bundle identity 45180c7700124f6beaf51386c28dba0d55171fa0b2df27296d45ab8c51f5dfb3
+Manifest SHA-256 15ac65569bad4c34925e087a6631b1b59763faccd5613da5d317572416151528
+Installer SHA-256 aef117aa364e62933a3e0bb926c5811c5922e1af6871bf4dc213ebd35da2cd2d
+Cabinet SHA-256 46f17b14345e819853dbe56e21327d44a5fcc594436ef066f918b4d849034ab4
+Cabinet PASS https://github.com/alexforworkgpt-source/custom-cabinet/actions/runs/50028714064
+Bundle PASS https://github.com/alexforworkgpt-source/installer/actions/runs/50029528862
+1812 unit tests and 15 release tests per Node version (24, 26). Installer 143 tests and 24 shell scenarios.
+CodeQL 31 existing findings, four renumbered, no unmatched alerts. Dependency audit clean.
+Chromium on the same artifact with mock data: 265 passed, 7 width skips. All 12 redirect retests passed.
+Anonymous downloads verified. Public assets match all six local Bundle files. Two independent compilations matched.
+Fresh VPS install PASS. Both names resolved to the test host. Verified 315 files, HTTPS, branding, health and webhook.
+fresh-install:committed
+smoke:exact-315-files-and-public-assets
+smoke:normal-tls-branding-and-webhook-health
+smoke:published-bundle-verified
+exit=0
+Postflight PASS. Test project, containers, network, volumes, Caddy snippet, test webhook and control directory removed.
+Physical Telegram clients, payment providers and live panel are outside this run.
