@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "bundle-promotion",
+  "result": "PASS",
+  "owner_approved": true,
+  "repository": "alexforworkgpt-source/installer",
+  "bundle_tag": "bundle-v2027.01.01",
+  "release_id": 506441071,
+  "installer_tag": "installer-v2027.01.01",
+  "installer": {
+    "installer_sha": "8c62536a6adddc147d190973ac354193c9af67b5",
+    "installer_tree_sha": "6b981845af2a67a46b37a3a9ac82cd2f9a79fe2b",
+    "archive_sha256": "872efadbbe6e059fcf3923bbaab215855eb7c55394a83150ea644eef8de12cf4"
+  },
+  "cabinet_tag": "cabinet-v2027.01.01",
+  "protected": {
+    "bot_repository": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot.git",
+    "bot_sha": "bbcdac1cd47729b848e125e47917fb25e36794bd",
+    "postgres_image": "postgres@sha256:d8703cd7fba306b9fec9268ecedfa8a966846c053036a60e3635791957eb2f66",
+    "redis_image": "redis@sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2",
+    "backend_contract": "1",
+    "bot_backend_contract": "1",
+    "cabinet_backend_contract": "1",
+    "configuration_schema": 1,
+    "manifest_schema": 2,
+    "migration_policy": "rollback-compatible",
+    "target_os": "ubuntu-24.04",
+    "target_platform": "linux/amd64"
+  },
+  "bundle_identity": "d9410606cc588905e96ee6fcb8c521d9aad632bceb656496044828814d591505",
+  "assets": {
+    "cabinet-dist.tar.gz": "5dcbe85dfcd27aa0028b668d2c6f23165dab531c83093fa827928b0ef16a1b0c",
+    "cabinet-dist.tar.gz.sha256": "e501ce4a0eaa5716a9a7c5e508d36d12889c29944b6ef54ae1ec5abd8a4c841e",
+    "installer-2027.01.01.tar.gz": "872efadbbe6e059fcf3923bbaab215855eb7c55394a83150ea644eef8de12cf4",
+    "installer-2027.01.01.tar.gz.sha256": "978f75ae6d8ee16040c35b681aa0b839cbefc68412c4323bd48016334a47b99f",
+    "release-provenance.json": "d8d09992fed4c7dd1d7ba14533db1980f15264ac5e8c70a82e1e16109e609839",
+    "release.json": "14e5dee7bf08045fb2150e0d88b3185ff946eb18fe480d9ad1ac0a519732e20e"
+  },
+  "publication": {
+    "workflow_sha": "8c62536a6adddc147d190973ac354193c9af67b5",
+    "run_id": 53136652421,
+    "run_attempt": 1
+  },
+  "previous": {
+    "manifest_url": "https://github.com/alexforworkgpt-source/installer/releases/download/bundle-v2026.12.17/release.json",
+    "manifest_sha256": "15ac65569bad4c34925e087a6631b1b59763faccd5613da5d317572416151528",
+    "bundle_identity": "45180c7700124f6beaf51386c28dba0d55171fa0b2df27296d45ab8c51f5dfb3"
+  },
+  "gates": {
+    "cabinet_source": {
+      "result": "PASS",
+      "evidence_url": "https://github.com/alexforworkgpt-source/custom-cabinet/actions/runs/53136597842"
+    },
+    "compatibility": {
+      "result": "PASS",
+      "evidence_url": "https://github.com/alexforworkgpt-source/custom-cabinet/blob/e4d45ee9ce6bc0d7b86e2ad466713bccb3d70495/releases/evidence/compatibility-bot54-final-67be313e-20270101.md"
+    },
+    "smoke": {
+      "result": "PASS",
+      "evidence_url": "https://github.com/alexforworkgpt-source/installer/blob/e5d5d6e9f4294df4c0d0ce158804b216a5788874/releases/evidence/bundle-promotion-20270101.log"
+    },
+    "transition": {
+      "result": "PASS",
+      "evidence_url": "https://github.com/alexforworkgpt-source/installer/blob/5f2c8cdeda2bfc5392120dcd219f04079d1f9534/releases/evidence/cabinet-bot54-live-20270101.md"
+    }
+  },
+  "limitations": [
+    {
+      "id": "classic-auto-purchase",
+      "status": "OPEN",
+      "summary": "Classic purchase still requires manual confirmation after balance top-up; accepted known limitation.",
+      "accepted": true
+    },
+    {
+      "id": "physical-telegram-device",
+      "status": "BLOCKED",
+      "summary": "Physical Telegram Mini App and native-client coverage remains unverified.",
+      "accepted": true
+    },
+    {
+      "id": "live-provider-coverage",
+      "status": "BLOCKED",
+      "summary": "Actual VPN/QR/device connection, active subscription states, external Panel and merchant sandbox checkout/recurring flows remain unverified.",
+      "accepted": true
+    },
+    {
+      "id": "live-raffle-admin-staff",
+      "status": "OPEN",
+      "summary": "Full live R9 administrator/staff and write scenarios remain unverified; ordinary-user UI guards and local mocked coverage passed.",
+      "accepted": true
+    },
+    {
+      "id": "generic-external-protocol-handler",
+      "status": "OPEN",
+      "summary": "The required generic VPN opening feature may invoke an otherwise allowed custom scheme registered to a non-VPN OS handler. Direct web and known unsafe script/browser/system schemes are blocked; physical external handler behavior remains outside Cabinet control.",
+      "accepted": true
+    }
+  ],
+  "lifecycle": {
+    "commit": "fa1d2e3b8f0193390de58e1ba8b82ecd677ae25b",
+    "path": "releases/evidence/lifecycle-bot-v540-20270101.json"
+  },
+  "make_latest": false,
+  "log_path": "releases/evidence/bundle-promotion-20270101.log",
+  "log_sha256": "3b3db56e3081c40c4efb18f9fa9adc0c83ee727aa8cb054f2b727e6ba733a9b0"
+}
