@@ -146,11 +146,19 @@ raise SystemExit(0 if result.get("status") == "connected" else 1)
 PY
 }
 
+read_private_unified_health() {
+  [[ -n "${WEB_API_DEFAULT_TOKEN:-}" ]] || return 1
+  # Bot v5.4 exposes detailed health only to authenticated callers.
+  # Keep the API key on loopback and out of curl's command-line arguments.
+  printf 'X-API-Key: %s\n' "${WEB_API_DEFAULT_TOKEN}" |
+    curl_with_timeouts -fsS --header @- "http://127.0.0.1:${BOT_HTTP_PORT}/health/unified"
+}
+
 check_remnawave_webhook_runtime() {
   local local_health
   local public_health
 
-  local_health="$(curl_with_timeouts -fsS "http://127.0.0.1:${BOT_HTTP_PORT}/health/unified")" || return 1
+  local_health="$(read_private_unified_health)" || return 1
   jq -e \
     '.status == "ok"
      and .remnawave_webhook.enabled == true
@@ -166,15 +174,18 @@ check_remnawave_webhook_runtime() {
 
 check_cabinet_runtime_contract() {
   local branding
-  local unified
+  local public_health
+  local private_health
 
   branding="$(curl_with_retries -fsS "https://${APP_DOMAIN}/api/cabinet/branding")" || return 1
-  unified="$(curl_with_retries -fsS "https://${APP_DOMAIN}/health/unified")" || return 1
+  public_health="$(curl_with_retries -fsS "https://${APP_DOMAIN}/health/unified")" || return 1
   jq -e 'type == "object"' >/dev/null <<<"${branding}" || return 1
+  jq -e '.status == "ok"' >/dev/null <<<"${public_health}" || return 1
+  private_health="$(read_private_unified_health)" || return 1
   jq -e \
     '.status == "ok"
      and .web_api_enabled == true' \
-    >/dev/null <<<"${unified}" || return 1
+    >/dev/null <<<"${private_health}" || return 1
   [[ "${CABINET_VERSION_REF:-}" =~ ^[0-9a-f]{40}$ ]] || return 1
   [[ "${CURRENT_RELEASE_BUNDLE_IDENTITY:-}" =~ ^[0-9a-f]{64}$ ]] || return 1
   [[ "${CURRENT_CABINET_ARTIFACT_SHA256:-}" =~ ^[0-9a-f]{64}$ ]]

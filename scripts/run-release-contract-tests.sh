@@ -26,3 +26,4 @@ bash tests/integration/protected-update-recovery.sh
 bash tests/integration/runtime-isolation.sh
 bash tests/integration/management-launcher.sh
 bash tests/integration/production-readiness.sh
+bash tests/integration/doctor-health-contract.sh
