@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "installer-lifecycle",
+  "result": "PASS",
+  "installer": {
+    "installer_sha": "8c62536a6adddc147d190973ac354193c9af67b5",
+    "installer_tree_sha": "6b981845af2a67a46b37a3a9ac82cd2f9a79fe2b",
+    "archive_sha256": "872efadbbe6e059fcf3923bbaab215855eb7c55394a83150ea644eef8de12cf4"
+  },
+  "protected": {
+    "bot_repository": "https://github.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot.git",
+    "bot_sha": "bbcdac1cd47729b848e125e47917fb25e36794bd",
+    "postgres_image": "postgres@sha256:d8703cd7fba306b9fec9268ecedfa8a966846c053036a60e3635791957eb2f66",
+    "redis_image": "redis@sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2",
+    "backend_contract": "1",
+    "bot_backend_contract": "1",
+    "cabinet_backend_contract": "1",
+    "configuration_schema": 1,
+    "manifest_schema": 2,
+    "migration_policy": "rollback-compatible",
+    "target_os": "ubuntu-24.04",
+    "target_platform": "linux/amd64"
+  },
+  "evidence_url": "https://github.com/alexforworkgpt-source/installer/blob/5f2c8cdeda2bfc5392120dcd219f04079d1f9534/releases/evidence/lifecycle-bot-v540-20270101.log",
+  "log_path": "releases/evidence/lifecycle-bot-v540-20270101.log",
+  "log_sha256": "4d3ceedcd5560a974c65353c7530fb19e313b4c2b508902ecb933c75a991ff56"
+}
